@@ -1,5 +1,12 @@
 import asyncio
 
+from hw3.agent.models import (
+    AgentRequest,
+    Conversation,
+    MemoryFact,
+    Message,
+    TicketConfirmation,
+)
 from hw3.database import engine
 from hw3.service.models import Base
 
@@ -9,6 +16,7 @@ async def main():
         await conn.run_sync(Base.metadata.create_all)
 
     await engine.dispose()
+
     print("Database tables created successfully")
 
 
