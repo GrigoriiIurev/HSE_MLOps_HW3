@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "step": "clean-start",
+      "config": "baseline",
+      "rag_top_k": 5,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 0
+      },
+      "data_preserved": false
+    },
+    {
+      "step": "baseline-seeded",
+      "config": "baseline",
+      "rag_top_k": 5,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 1
+      },
+      "data_preserved": true
+    },
+    {
+      "step": "reinitialize-preserves-data",
+      "config": "baseline",
+      "rag_top_k": 5,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 1
+      },
+      "data_preserved": true
+    },
+    {
+      "step": "switch-candidate",
+      "config": "candidate",
+      "rag_top_k": 3,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 1
+      },
+      "data_preserved": true
+    },
+    {
+      "step": "switch-baseline",
+      "config": "baseline",
+      "rag_top_k": 5,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 1
+      },
+      "data_preserved": true
+    },
+    {
+      "step": "down-up-preserves-data",
+      "config": "candidate",
+      "rag_top_k": 3,
+      "health": {
+        "status": "ok",
+        "postgres": "ok",
+        "qdrant": "ok",
+        "service": "ok",
+        "llm_configured": false
+      },
+      "collections": {
+        "knowledge": 27,
+        "memory": 1
+      },
+      "data_preserved": true
+    }
+  ],
+  "paid_llm_calls": 0,
+  "key_present": false,
+  "synthetic_history": true,
+  "network_internal": true,
+  "main_volumes_preserved": true,
+  "project": "hw3-submission-791f1275",
+  "image": {
+    "id": "sha256:3a8da582d34bec84e8156027e29d89dcd81320034488e6562376d12556457e68",
+    "architecture": "arm64",
+    "os": "linux",
+    "size_bytes": 372766728
+  },
+  "build_success": true,
+  "runtime_versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "cuda": null,
+    "qdrant_client": "1.13.3"
+  },
+  "env_file_in_image": false,
+  "documentation_checked": true,
+  "original_experiments_untouched": true
+}

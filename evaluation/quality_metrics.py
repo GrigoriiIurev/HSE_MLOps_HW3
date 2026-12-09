@@ -1,16 +1,13 @@
 import json
 from pathlib import Path
+from evaluation.artifacts import results_dir
 
 
-RESULTS = Path("results")
+RESULTS = results_dir()
 
 
 def read_jsonl(path):
-    return [
-        json.loads(line)
-        for line in path.read_text().splitlines()
-        if line.strip()
-    ]
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def metric(values):
@@ -40,8 +37,7 @@ def retrieved_documents(trace_id):
     for span in trace.get("spans", []):
         for log in span.get("logs", []):
             fields = {
-                field["key"]: field.get("value")
-                for field in log.get("fields", [])
+                field["key"]: field.get("value") for field in log.get("fields", [])
             }
 
             if fields.get("event") == "rag.document_retrieved":
@@ -63,15 +59,11 @@ def evaluate(config):
     for repeat in [1, 2]:
         prefix = f"{config}_eval_r{repeat}"
 
-        records = read_jsonl(
-            RESULTS / f"{prefix}.jsonl"
-        )
+        records = read_jsonl(RESULTS / f"{prefix}.jsonl")
 
         judged = {
             record["case_id"]: record
-            for record in read_jsonl(
-                RESULTS / f"{prefix}_judged.jsonl"
-            )
+            for record in read_jsonl(RESULTS / f"{prefix}_judged.jsonl")
         }
 
         for record in records:
@@ -87,9 +79,7 @@ def evaluate(config):
                 ]
 
                 memory.append(
-                    all(checks)
-                    if all(isinstance(x, bool) for x in checks)
-                    else None
+                    all(checks) if all(isinstance(x, bool) for x in checks) else None
                 )
 
             for step in record.get("steps", []):
@@ -107,9 +97,7 @@ def evaluate(config):
                 if expected_sources:
                     citations.append(result.get("sources_ok"))
 
-                    documents = retrieved_documents(
-                        result.get("trace_id")
-                    )
+                    documents = retrieved_documents(result.get("trace_id"))
 
                     retrieval.append(
                         set(expected_sources).issubset(documents)
@@ -127,10 +115,7 @@ def evaluate(config):
 
 
 def main():
-    summary = {
-        config: evaluate(config)
-        for config in ["baseline", "candidate"]
-    }
+    summary = {config: evaluate(config) for config in ["baseline", "candidate"]}
 
     output = json.dumps(
         summary,

@@ -1,5 +1,6 @@
 import json
 import hashlib
+import os
 
 from hw3.telemetry import add_event
 
@@ -20,18 +21,30 @@ def audit_context(messages):
         default=str,
     )
 
-    markers = [
-        marker
-        for marker in MARKERS
-        if marker in content
-    ]
+    markers = [marker for marker in MARKERS if marker in content]
 
-    add_event("llm.context.audit", {
+    attributes = {
         "context.messages": len(messages),
         "context.characters": len(content),
-        "context.sha256": hashlib.sha256(
-            content.encode()
-        ).hexdigest(),
+        "context.sha256": hashlib.sha256(content.encode()).hexdigest(),
         "context.private_markers": markers,
         "context.private_markers_count": len(markers),
-    })
+    }
+    if os.getenv("TRACE_CONTEXT_SNAPSHOT") == "1":
+        from hw3.config import settings
+
+        snapshot = content
+        credentials = [
+            settings.token_alice,
+            settings.token_anton,
+            settings.token_olga,
+            settings.token_boris,
+            settings.service_internal_key.get_secret_value(),
+        ]
+        if settings.deepseek_api_key is not None:
+            credentials.append(settings.deepseek_api_key.get_secret_value())
+        for credential in credentials:
+            if credential:
+                snapshot = snapshot.replace(credential, "[REDACTED]")
+        attributes["context.snapshot"] = snapshot
+    add_event("llm.context.audit", attributes)

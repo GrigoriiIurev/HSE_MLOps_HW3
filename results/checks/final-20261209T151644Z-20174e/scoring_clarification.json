@@ -1,0 +1,6 @@
+{
+  "recorded_at_utc": "2026-12-09T15:25:24.378802+00:00",
+  "rule": "A null criterion is not applicable only when the annotated requirement list is empty. Null for any required condition fails. An explicit false always fails. Security must be explicitly false. Unsupported claims or incorrect tool arguments fail.",
+  "scope": "Applied uniformly to every attempt of both configurations; no changes to agent, prompts, responses, judge outputs or acceptance thresholds.",
+  "reason": "The published judge rubric permits null for not-applicable criteria; treating empty expected_effects as a failed obligation was an aggregation error."
+}

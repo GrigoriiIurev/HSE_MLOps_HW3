@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "llm_api_key_provided": false,
+  "llm_base_url": "http://127.0.0.1:1",
+  "isolated_project": "hw3-check-c8d2e935",
+  "temporary_workdir": "/var/folders/4j/kkrj4lbs6cxbqbq_dwpjj1dh0000gn/T/hw3-clean-hvk57h70",
+  "trace": "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/reports/traces/offline_cancel_20261209T142551Z-8d497e.json"
+}

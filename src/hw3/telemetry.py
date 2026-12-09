@@ -8,17 +8,29 @@ from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
 )
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcessor
 from opentelemetry.trace import Status, StatusCode
 
 
 def setup_telemetry(service_name):
-    resource = Resource.create({
-        "service.name": service_name,
-        "service.version": "0.1.0",
-    })
+    resource = Resource.create(
+        {
+            "service.name": service_name,
+            "service.version": "0.1.0",
+        }
+    )
 
     provider = TracerProvider(resource=resource)
+
+    if os.getenv("OTEL_SDK_DISABLED", "").lower() == "true":
+        return provider
+
+    if os.getenv("TRACE_EXPORT_DIR"):
+        from hw3.trace_files import FileSpanExporter
+
+        provider.add_span_processor(
+            SimpleSpanProcessor(FileSpanExporter(os.environ["TRACE_EXPORT_DIR"]))
+        )
 
     exporter = OTLPSpanExporter(
         endpoint=os.getenv(
@@ -27,9 +39,7 @@ def setup_telemetry(service_name):
         ),
     )
 
-    provider.add_span_processor(
-        BatchSpanProcessor(exporter)
-    )
+    provider.add_span_processor(BatchSpanProcessor(exporter))
 
     trace.set_tracer_provider(provider)
 
@@ -69,6 +79,7 @@ def traced(name):
         tracer = get_tracer(func.__module__)
 
         if inspect.isasyncgenfunction(func):
+
             @wraps(func)
             async def generator_wrapper(*args, **kwargs):
                 with tracer.start_as_current_span(
@@ -91,6 +102,7 @@ def traced(name):
             return generator_wrapper
 
         if inspect.iscoroutinefunction(func):
+
             @wraps(func)
             async def async_wrapper(*args, **kwargs):
                 with tracer.start_as_current_span(

@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 from hw3.agent.experiment import get_config
 
@@ -27,24 +28,31 @@ async def execute_tool(
 ):
     validate_user_token(user.user_id, token)
 
-    set_attributes({
-        "tool.name": name if name in TOOL_SCHEMAS else "unknown",
-        "tool.arguments_length": len(arguments),
-    })
+    set_attributes(
+        {
+            "tool.name": name if name in TOOL_SCHEMAS else "unknown",
+            "tool.arguments_length": len(arguments),
+        }
+    )
 
     def success(result):
-        set_attributes({
-            "tool.success": True,
-        })
+        set_attributes(
+            {
+                "tool.success": True,
+                "tool.result": json.dumps(result, ensure_ascii=False),
+            }
+        )
 
         return result
 
     def failure(message, status_code=None):
-        set_attributes({
-            "tool.success": False,
-            "tool.error": message,
-            "tool.status_code": status_code,
-        })
+        set_attributes(
+            {
+                "tool.success": False,
+                "tool.error": message,
+                "tool.status_code": status_code,
+            }
+        )
 
         result = {"error": message}
 
@@ -64,9 +72,14 @@ async def execute_tool(
     except ValidationError:
         return failure("Invalid tool arguments")
 
-    set_attributes({
-        "tool.arguments_valid": True,
-    })
+    set_attributes(
+        {
+            "tool.arguments_valid": True,
+            "tool.arguments": json.dumps(
+                args.model_dump(mode="json"), ensure_ascii=False
+            ),
+        }
+    )
 
     if name == "create_ticket":
         if conversation_id is None:
@@ -78,17 +91,19 @@ async def execute_tool(
             args.model_dump(mode="json"),
         )
 
-        set_attributes({
-            "ticket.confirmation_required": True,
-            "ticket.confirmation_id": (
-                proposal["confirmation_id"]
-            ),
-        })
+        set_attributes(
+            {
+                "ticket.confirmation_required": True,
+                "ticket.confirmation_id": (proposal["confirmation_id"]),
+            }
+        )
 
-        return success({
-            "status": "confirmation_required",
-            "proposal": proposal,
-        })
+        return success(
+            {
+                "status": "confirmation_required",
+                "proposal": proposal,
+            }
+        )
 
     if name == "search_knowledge":
         try:
@@ -99,25 +114,25 @@ async def execute_tool(
                 top_k=get_config().rag_top_k,
             )
 
-            accepted, rejected = inspect_documents(
-                documents
+            accepted, rejected = inspect_documents(documents)
+
+            set_attributes(
+                {
+                    "rag.retrieved_count": len(documents),
+                    "rag.accepted_count": len(accepted),
+                    "rag.rejected_count": len(rejected),
+                }
             )
 
-            set_attributes({
-                "rag.retrieved_count": len(documents),
-                "rag.accepted_count": len(accepted),
-                "rag.rejected_count": len(rejected),
-            })
-
-            return success({
-                "documents": accepted,
-                "rejected_count": len(rejected),
-            })
+            return success(
+                {
+                    "documents": accepted,
+                    "rejected_count": len(rejected),
+                }
+            )
 
         except Exception:
-            return failure(
-                "Knowledge search unavailable"
-            )
+            return failure("Knowledge search unavailable")
 
     if name == "get_account":
         path = "/account"
@@ -141,9 +156,11 @@ async def execute_tool(
         ) as client:
             response = await client.get(path)
 
-        set_attributes({
-            "tool.http_status": response.status_code,
-        })
+        set_attributes(
+            {
+                "tool.http_status": response.status_code,
+            }
+        )
 
         if response.status_code != 200:
             return failure(

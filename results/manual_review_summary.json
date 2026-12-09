@@ -1,6 +1,6 @@
 {
-  "reviewer": "ChatGPT-assisted review",
-  "human_verified": false,
+  "reviewer": "Grigorii Iurev: manual verification after ChatGPT-assisted review",
+  "human_verified": true,
   "samples": [
     {
       "experiment": "baseline_eval_r1",
@@ -98,5 +98,8 @@
       "passed": 45,
       "total": 48
     }
-  }
+  },
+  "initial_reviewer": "ChatGPT-assisted review",
+  "human_verification_date": "2026-12-09",
+  "human_verification_basis": "The author confirmed personally reviewing all 12 samples and accepting the existing decisions without changes: 9 agreements and 3 disagreements with the LLM judge."
 }

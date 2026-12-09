@@ -6,6 +6,7 @@ from pathlib import Path
 import httpx
 
 from hw3.config import settings
+from evaluation.artifacts import results_dir
 
 
 class EvaluationRuntime:
@@ -17,7 +18,8 @@ class EvaluationRuntime:
         if settings.qdrant_url != "http://localhost:6335":
             raise RuntimeError("Invalid evaluation environment")
 
-        self.log = Path("results/agent_eval.log").open("a")
+        results_dir().mkdir(parents=True, exist_ok=True)
+        self.log = (results_dir() / "agent_eval.log").open("a")
 
         self.process = await asyncio.create_subprocess_exec(
             sys.executable,
@@ -41,9 +43,7 @@ class EvaluationRuntime:
                         raise RuntimeError("Agent process exited")
 
                     try:
-                        response = await client.get(
-                            "http://localhost:8100/health"
-                        )
+                        response = await client.get("http://localhost:8100/health")
 
                         if response.status_code == 200:
                             return

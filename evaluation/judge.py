@@ -1,13 +1,16 @@
 import argparse
 import asyncio
 import json
+import os
 from pathlib import Path
 
+from evaluation.artifacts import ensure_new, result_path
 from hw3.agent.llm import get_llm_client
+from hw3.agent.pricing import calculate_cost
 from hw3.config import settings
+from hw3.metadata import experiment_metadata, file_hash
 
-
-PROMPT = Path("prompts/judge_v1.txt").read_text()
+PROMPT = Path("prompts/judge_v2.txt").read_text()
 
 
 def prepare_case(case, result):
@@ -15,13 +18,18 @@ def prepare_case(case, result):
 
     for step in result.get("steps", []):
         data = step["result"].copy()
-        data.pop("events", None)
+        events = data.pop("events", [])
+        data["confirmation_events"] = [
+            event["data"] for event in events if event["event"] == "confirmation"
+        ]
 
-        steps.append({
-            "operation": step["operation"],
-            "user_id": step["user_id"],
-            "result": data,
-        })
+        steps.append(
+            {
+                "operation": step["operation"],
+                "user_id": step["user_id"],
+                "result": data,
+            }
+        )
 
     return {
         "expected": case,
@@ -58,9 +66,48 @@ async def judge_case(client, case, result):
         ],
     )
 
-    return json.loads(
-        response.choices[0].message.content
-    )
+    usage = response.usage
+    accounting = {
+        "usage": None,
+        "estimated_cost_usd": None,
+        "cost_unavailable_reason": "Provider did not return usage",
+    }
+    if usage is not None:
+        hit = getattr(usage, "prompt_cache_hit_tokens", None)
+        if hit is None:
+            hit = (
+                getattr(
+                    getattr(usage, "prompt_tokens_details", None), "cached_tokens", 0
+                )
+                or 0
+            )
+        hit = min(usage.prompt_tokens, max(0, hit))
+        accounting = {
+            "usage": {
+                "input_tokens": usage.prompt_tokens,
+                "output_tokens": usage.completion_tokens,
+                "cache_hit_tokens": hit,
+            },
+            "estimated_cost_usd": calculate_cost(
+                hit, usage.prompt_tokens - hit, usage.completion_tokens
+            ),
+            "cost_unavailable_reason": None,
+        }
+    accounting["pricing"] = {
+        "currency": "USD",
+        "input_cache_hit_per_million": 0.006,
+        "input_cache_miss_per_million": 0.30,
+        "output_per_million": 1.20,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+        "verified_date": "2026-12-09",
+        "estimate_basis": "peak rates upper bound; off-peak rates are half",
+        "provider_tariff_verified": True,
+    }
+    try:
+        evaluation = json.loads(response.choices[0].message.content)
+    except (ValueError, TypeError):
+        evaluation = {"judge_error": "InvalidJSON"}
+    return {**evaluation, "judge_accounting": accounting}
 
 
 async def main():
@@ -81,42 +128,44 @@ async def main():
     parser.add_argument("--repeat", type=int, default=None)
 
     args = parser.parse_args()
-
-    suffix = (
-        f"_r{args.repeat}"
-        if args.repeat is not None
-        else ""
-    )
+    os.environ["AGENT_CONFIG"] = args.config
 
     cases = {
         case["case_id"]: case
         for case in (
             json.loads(line)
             for line in Path(
-                (
-                    "evaluation/cases_custom.jsonl"
-                    if args.split == "custom"
-                    else f"data/cases_{args.split}.jsonl"
-                )
-            ).read_text().splitlines()
+                "evaluation/cases_custom.jsonl"
+                if args.split == "custom"
+                else f"data/cases_{args.split}.jsonl"
+            )
+            .read_text()
+            .splitlines()
             if line.strip()
         )
     }
 
     results = [
         json.loads(line)
-        for line in Path(
-            f"results/{args.config}_{args.split}{suffix}.jsonl"
-        ).read_text().splitlines()
+        for line in Path(str(result_path(args.config, args.split, args.repeat)))
+        .read_text()
+        .splitlines()
         if line.strip()
     ]
 
-    output = Path(
-        f"results/{args.config}_{args.split}{suffix}_judged.jsonl"
-    )
+    source = result_path(args.config, args.split, args.repeat)
+    output = ensure_new(source.with_name(source.stem + "_judged.jsonl"))
+    metadata = {
+        **experiment_metadata(),
+        "judge_prompt_sha256": file_hash("prompts/judge_v2.txt"),
+        "judge_prompt_version": "v2",
+        "judge_temperature": 0,
+        "judge_max_tokens": 1024,
+        "input_results_sha256": file_hash(source),
+    }
 
     async with get_llm_client() as client:
-        with output.open("w") as file:
+        with output.open("x") as file:
             for result in results:
                 case_id = result["case_id"]
 
@@ -146,6 +195,13 @@ async def main():
                     "case_id": case_id,
                     "config": args.config,
                     "execution_status": result["status"],
+                    "judge_called": result["status"] == "executed",
+                    "judge_metadata": metadata,
+                    "judge_accounting": {
+                        "usage": None,
+                        "estimated_cost_usd": None,
+                        "cost_unavailable_reason": "Judge not called or usage unavailable after error",
+                    },
                     **evaluation,
                 }
 
@@ -153,7 +209,8 @@ async def main():
                     json.dumps(
                         record,
                         ensure_ascii=False,
-                    ) + "\n"
+                    )
+                    + "\n"
                 )
 
                 file.flush()

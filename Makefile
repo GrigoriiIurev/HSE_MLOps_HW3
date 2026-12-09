@@ -3,9 +3,13 @@
 CONFIG ?= candidate
 CONCURRENCY ?= 4
 SPLIT ?= eval
-REPEAT ?= 1
+REPEAT ?= $(if $(filter eval,$(SPLIT)),1,)
+REPEAT_ARG = $(if $(strip $(REPEAT)),--repeat $(REPEAT),)
 
-.PHONY: help setup up health seed test eval judge load cli rollback down clean logs
+.PHONY: help setup up health seed test test-clean eval judge load cli rollback down clean logs
+
+test-clean:
+	uv run python scripts/clean_check.py
 
 help:
 	@echo "make setup"
@@ -27,7 +31,7 @@ setup:
 	uv sync --locked
 
 up:
-	AGENT_CONFIG=$(CONFIG) docker compose up -d --build --wait
+	SOURCE_COMMIT=$$(git rev-parse HEAD) SOURCE_DIRTY=$$(if test -n "$$(git status --porcelain)"; then echo true; else echo false; fi) AGENT_CONFIG=$(CONFIG) docker compose up -d --build --wait
 
 health:
 	curl -fsS http://localhost:8001/health
@@ -43,13 +47,13 @@ test:
 	bash -c 'source scripts/eval_env.sh && uv run pytest -q'
 
 eval:
-	AGENT_CONFIG=$(CONFIG) bash scripts/run_eval.sh -m evaluation.run --split $(SPLIT) --repeat $(REPEAT)
+	AGENT_CONFIG=$(CONFIG) bash scripts/run_eval.sh -m evaluation.run --split $(SPLIT) $(REPEAT_ARG)
 
 judge:
-	uv run python -m evaluation.judge --config $(CONFIG) --split $(SPLIT) --repeat $(REPEAT)
+	uv run python -m evaluation.judge --config $(CONFIG) --split $(SPLIT) $(REPEAT_ARG)
 
 load:
-	AGENT_CONFIG=$(CONFIG) bash scripts/run_eval.sh -m evaluation.load --concurrency $(CONCURRENCY) --requests 30
+	AGENT_CONFIG=$(CONFIG) bash scripts/run_eval.sh -m evaluation.load --config $(CONFIG) --concurrency $(CONCURRENCY) --requests 30
 
 cli:
 	uv run python -m hw3.cli

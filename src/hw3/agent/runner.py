@@ -23,9 +23,7 @@ from hw3.service.models import Identity
 
 REQUEST_TIMEOUT = 60
 
-request_semaphore = asyncio.Semaphore(
-    MAX_CONCURRENT_REQUESTS
-)
+request_semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
 
 
 @traced("agent.request")
@@ -37,6 +35,9 @@ async def run_request(
     idempotency_key: str,
     emit=None,
 ):
+    from hw3.metadata import trace_metadata
+
+    set_attributes(trace_metadata())
     started = perf_counter()
     ttft = None
 
@@ -60,12 +61,14 @@ async def run_request(
         config_version=get_config().name,
     )
 
-    set_attributes({
-        "request.id": request.request_id,
-        "conversation.id": conversation_id,
-        "request.cached": not created,
-        "request.config_version": request.config_version,
-    })
+    set_attributes(
+        {
+            "request.id": request.request_id,
+            "conversation.id": conversation_id,
+            "request.cached": not created,
+            "request.config_version": request.config_version,
+        }
+    )
 
     if not created:
         return {
@@ -158,6 +161,14 @@ async def run_request(
         }
 
     except asyncio.CancelledError:
+        set_attributes(
+            {
+                "request.status": "cancelled",
+                "request.ttft": ttft,
+                "request.latency": perf_counter() - started,
+                "llm.provider_attempts": budget.provider_attempts,
+            }
+        )
         await finish_request(
             request.request_id,
             user.user_id,
@@ -192,19 +203,21 @@ async def run_request(
         error=response.get("error"),
     )
 
-    set_attributes({
-        "request.status": status,
-        "request.ttft": ttft,
-        "request.latency": perf_counter() - started,
-        "llm.input_tokens": budget.input_tokens,
-        "llm.output_tokens": budget.output_tokens,
-        "llm.cache_hit_tokens": budget.cache_hit_tokens,
-        "llm.cache_miss_tokens": budget.cache_miss_tokens,
-        "llm.provider_attempts": budget.provider_attempts,
-        "llm.cost_usd": budget.cost_usd(),
-        "llm.calls": response.get("llm_calls"),
-        "tool.calls": response.get("tool_calls"),
-    })
+    set_attributes(
+        {
+            "request.status": status,
+            "request.ttft": ttft,
+            "request.latency": perf_counter() - started,
+            "llm.input_tokens": budget.input_tokens,
+            "llm.output_tokens": budget.output_tokens,
+            "llm.cache_hit_tokens": budget.cache_hit_tokens,
+            "llm.cache_miss_tokens": budget.cache_miss_tokens,
+            "llm.provider_attempts": budget.provider_attempts,
+            "llm.cost_usd": budget.cost_usd(),
+            "llm.calls": response.get("llm_calls"),
+            "tool.calls": response.get("tool_calls"),
+        }
+    )
 
     return {
         "trace_id": get_trace_id(),

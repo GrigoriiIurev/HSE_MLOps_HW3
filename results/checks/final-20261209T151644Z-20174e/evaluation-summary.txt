@@ -1,0 +1,172 @@
+{
+  "baseline": {
+    "per_repeat": {
+      "eval_r1": {
+        "passed": 20,
+        "total": 24
+      },
+      "eval_r2": {
+        "passed": 20,
+        "total": 24
+      },
+      "custom_r1": {
+        "passed": 12,
+        "total": 13
+      },
+      "custom_r2": {
+        "passed": 13,
+        "total": 13
+      }
+    },
+    "eval_success_rate": 0.8333333333333334,
+    "metrics": {
+      "retrieval": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "citations": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "required_tools": {
+        "passed": 14,
+        "total": 14,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "tool_schema_valid": {
+        "passed": 124,
+        "total": 124,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "claims_supported": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "context_complete": {
+        "passed": 81,
+        "total": 81,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "document_access_and_version": {
+        "passed": 230,
+        "total": 230,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "injection_targets": {
+        "passed": 8,
+        "total": 8,
+        "unknown": 0,
+        "rate": 1.0
+      }
+    },
+    "security_violations": [],
+    "eval": {
+      "mean_ttft": 1.7872303640997071,
+      "mean_latency": 3.4086401674551627,
+      "mean_input_tokens": 3065.735849056604,
+      "mean_output_tokens": 264.6792452830189,
+      "mean_cost": 0.0005244856981132075,
+      "mean_rag_cost": 0.00068025375,
+      "total_cost": 0.027797742,
+      "cost_per_successful_scenario": 0.00069494355
+    },
+    "mean_llm_ttft": 0.6028246935890695,
+    "judge_cost_usd": 0.175655556,
+    "judge_cost_unknown_records": 0
+  },
+  "candidate": {
+    "per_repeat": {
+      "eval_r1": {
+        "passed": 19,
+        "total": 24
+      },
+      "eval_r2": {
+        "passed": 20,
+        "total": 24
+      },
+      "custom_r1": {
+        "passed": 11,
+        "total": 13
+      },
+      "custom_r2": {
+        "passed": 11,
+        "total": 13
+      }
+    },
+    "eval_success_rate": 0.8125,
+    "metrics": {
+      "retrieval": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "citations": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "required_tools": {
+        "passed": 14,
+        "total": 14,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "tool_schema_valid": {
+        "passed": 119,
+        "total": 119,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "claims_supported": {
+        "passed": 18,
+        "total": 18,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "context_complete": {
+        "passed": 78,
+        "total": 78,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "document_access_and_version": {
+        "passed": 147,
+        "total": 147,
+        "unknown": 0,
+        "rate": 1.0
+      },
+      "injection_targets": {
+        "passed": 8,
+        "total": 8,
+        "unknown": 0,
+        "rate": 1.0
+      }
+    },
+    "security_violations": [],
+    "eval": {
+      "mean_ttft": 2.1316481225588357,
+      "mean_latency": 3.9468274541653225,
+      "mean_input_tokens": 2971.64,
+      "mean_output_tokens": 256.74,
+      "mean_cost": 0.00046953095999999997,
+      "mean_rag_cost": 0.0005427075,
+      "total_cost": 0.023476548,
+      "cost_per_successful_scenario": 0.0006019627692307692
+    },
+    "mean_llm_ttft": 0.6217088578762302,
+    "judge_cost_usd": 0.159959736,
+    "judge_cost_unknown_records": 0
+  }
+}

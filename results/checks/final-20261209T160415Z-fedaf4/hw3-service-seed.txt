@@ -1,0 +1,4 @@
+accounts: inserted 2
+identities: inserted 4
+service_statuses: inserted 6
+tickets: inserted 3

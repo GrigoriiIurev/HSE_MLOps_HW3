@@ -1,0 +1,24 @@
+Configuration: {'name': 'candidate', 'rag_top_k': 3, 'temperature': 0.0, 'prompt_version': 'v1'}
+Warmup: 4
+Measured requests: 30
+{
+  "concurrency": 4,
+  "requests": 30,
+  "completed": 30,
+  "failed": 0,
+  "completion_rate": 1.0,
+  "elapsed_seconds": 34.19604670902481,
+  "throughput_rps": 0.8772943918129162,
+  "mean_latency": 4.314369898665851,
+  "p50_latency": 4.277347021008609,
+  "p95_latency": 5.513290427593165,
+  "p99_latency": 5.552606341494247,
+  "mean_ttft": 2.7441710319699877,
+  "p95_ttft": 3.790954783183406,
+  "total_cost_usd": 0.01005732,
+  "mean_cost_usd": 0.00033524399999999995,
+  "cost_records": 30,
+  "provider_attempts": 60,
+  "llm_calls": 60
+}
+Saved: /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/results/checks/final-20261209T151644Z-20174e/load_candidate_c4.json

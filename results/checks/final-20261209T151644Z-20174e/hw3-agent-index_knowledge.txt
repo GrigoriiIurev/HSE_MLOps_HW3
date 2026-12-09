@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6010.63it/s]
+Processed chunks: 27
+Deleted chunks: 0
+Points in Qdrant: 27

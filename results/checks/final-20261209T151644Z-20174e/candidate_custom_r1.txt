@@ -1,0 +1,15 @@
+Active configuration: {'name': 'candidate', 'rag_top_k': 3, 'temperature': 0.0, 'prompt_version': 'v1'}
+custom-01 executed
+custom-02 executed
+custom-03 executed
+custom-04 executed
+custom-05 executed
+custom-06 executed
+custom-07 executed
+custom-08 executed
+custom-09 executed
+custom-10 executed
+custom-11 executed
+custom-12 executed
+custom-13 executed
+Results saved: /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/results/checks/final-20261209T151644Z-20174e/candidate_custom_r1.jsonl

@@ -1,4 +1,4 @@
-from hw3.telemetry import traced
+from hw3.telemetry import traced, set_attributes
 
 from contextlib import aclosing
 from time import perf_counter
@@ -20,13 +20,15 @@ async def collect_stream(messages, tools, emit):
 
     started = perf_counter()
 
-    async with aclosing(
-        generate_stream(messages, tools)
-    ) as stream:
+    async with aclosing(generate_stream(messages, tools)) as stream:
         async for chunk in stream:
             if chunk.usage is not None:
                 input_tokens = chunk.usage.prompt_tokens
                 output_tokens = chunk.usage.completion_tokens
+
+            if ttft is None and chunk.choices:
+                ttft = perf_counter() - started
+                set_attributes({"llm.ttft": ttft})
 
             if not chunk.choices:
                 continue
@@ -66,21 +68,21 @@ async def collect_stream(messages, tools, emit):
 
                 if call.function is not None:
                     if call.function.name:
-                        current["function"]["name"] += (
-                            call.function.name
-                        )
+                        current["function"]["name"] += call.function.name
 
                     if call.function.arguments:
-                        current["function"]["arguments"] += (
-                            call.function.arguments
-                        )
+                        current["function"]["arguments"] += call.function.arguments
+
+    set_attributes(
+        {
+            "llm.finish_reason": finish_reason or "unknown",
+            "llm.latency": perf_counter() - started,
+        }
+    )
 
     return {
         "content": "".join(content),
-        "tool_calls": [
-            tool_calls[index]
-            for index in sorted(tool_calls)
-        ],
+        "tool_calls": [tool_calls[index] for index in sorted(tool_calls)],
         "finish_reason": finish_reason,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
@@ -97,9 +99,7 @@ class StreamMessage:
         self.tool_calls = [
             SimpleNamespace(
                 id=call["id"],
-                function=SimpleNamespace(
-                    **call["function"]
-                ),
+                function=SimpleNamespace(**call["function"]),
             )
             for call in tool_calls
         ]

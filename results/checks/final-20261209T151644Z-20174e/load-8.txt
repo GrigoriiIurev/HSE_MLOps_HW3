@@ -1,0 +1,19 @@
+Configuration: {'name': 'candidate', 'rag_top_k': 3, 'temperature': 0.0, 'prompt_version': 'v1'}
+Warmup: 8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/load.py", line 205, in <module>
+    asyncio.run(main())
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/load.py", line 164, in main
+    raise RuntimeError("Warmup failed")
+RuntimeError: Warmup failed

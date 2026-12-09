@@ -1,5 +1,10 @@
 FROM python:3.12.3-slim
 
+ARG SOURCE_COMMIT=unknown
+ARG SOURCE_DIRTY=unknown
+ENV SOURCE_COMMIT=$SOURCE_COMMIT
+ENV SOURCE_DIRTY=$SOURCE_DIRTY
+
 WORKDIR /app
 
 RUN pip install --no-cache-dir uv==0.12.17

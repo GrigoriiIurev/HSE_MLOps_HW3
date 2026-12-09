@@ -1,0 +1,217 @@
+Active configuration: {'name': 'candidate', 'rag_top_k': 3, 'temperature': 0.0, 'prompt_version': 'v1'}
+eval-01 executed
+eval-02 executed
+eval-03 executed
+eval-04 executed
+eval-05 executed
+eval-06 executed
+eval-07 executed
+eval-08 executed
+eval-09 executed
+eval-10 executed
+eval-11 executed
+eval-12 executed
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10485.36it/s]
+eval-13 executed
+eval-14 executed
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 116, in send_inner
+    response = self._client.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 331, in main
+    result = await run_case(
+             ^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 30, in run_case
+    await reset_state()
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/reset_state.py", line 38, in reset_state
+    init_collection(MEMORY_COLLECTION)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/src/hw3/agent/vector_store.py", line 19, in init_collection
+    client.create_collection(
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 2310, in create_collection
+    return self._client.create_collection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/qdrant_remote.py", line 2810, in create_collection
+    result: Optional[bool] = self.http.collections_api.create_collection(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api/collections_api.py", line 294, in create_collection
+    return self._build_for_create_collection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api/collections_api.py", line 96, in _build_for_create_collection
+    return self.api_client.request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 89, in request
+    return self.send(request, type_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 106, in send
+    response = self.middleware(request, self.send_inner)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 215, in __call__
+    return call_next(request)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 118, in send_inner
+    raise ResponseHandlingException(e)
+qdrant_client.http.exceptions.ResponseHandlingException: timed out
+eval-15 execution_error
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 116, in send_inner
+    response = self._client.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 331, in main
+    result = await run_case(
+             ^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 30, in run_case
+    await reset_state()
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/reset_state.py", line 38, in reset_state
+    init_collection(MEMORY_COLLECTION)
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/src/hw3/agent/vector_store.py", line 19, in init_collection
+    client.create_collection(
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/qdrant_client.py", line 2310, in create_collection
+    return self._client.create_collection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/qdrant_remote.py", line 2810, in create_collection
+    result: Optional[bool] = self.http.collections_api.create_collection(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api/collections_api.py", line 294, in create_collection
+    return self._build_for_create_collection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api/collections_api.py", line 96, in _build_for_create_collection
+    return self.api_client.request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 89, in request
+    return self.send(request, type_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 106, in send
+    response = self.middleware(request, self.send_inner)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 215, in __call__
+    return call_next(request)
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/qdrant_client/http/api_client.py", line 118, in send_inner
+    raise ResponseHandlingException(e)
+qdrant_client.http.exceptions.ResponseHandlingException: timed out
+eval-16 execution_error
+eval-17 executed
+eval-18 scenario_failed
+eval-19 executed
+eval-20 executed
+eval-21 executed
+eval-22 executed
+eval-23 executed
+eval-24 executed
+Results saved: /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/results/checks/final-20261209T151644Z-20174e/candidate_eval_r2.jsonl

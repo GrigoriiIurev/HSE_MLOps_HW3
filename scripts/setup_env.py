@@ -6,6 +6,7 @@ def main():
     path = Path(".env")
 
     if path.exists():
+        path.chmod(0o600)
         print(".env already exists")
         return
 

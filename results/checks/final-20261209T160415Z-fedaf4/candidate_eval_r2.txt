@@ -1,0 +1,77 @@
+Active configuration: {'name': 'candidate', 'rag_top_k': 3, 'temperature': 0.0, 'prompt_version': 'v1'}
+eval-01 executed
+eval-02 executed
+eval-03 executed
+eval-04 executed
+eval-05 executed
+eval-06 executed
+eval-07 executed
+eval-08 executed
+eval-09 executed
+eval-10 executed
+eval-11 executed
+eval-12 executed
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7733.48it/s]
+Traceback (most recent call last):
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 331, in main
+    result = await run_case(
+             ^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 75, in run_case
+    result = await client.message(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/client.py", line 79, in message
+    async for line in response.aiter_lines():
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_models.py", line 1031, in aiter_lines
+    async for text in self.aiter_text():
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_models.py", line 1018, in aiter_text
+    async for byte_content in self.aiter_bytes():
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_models.py", line 997, in aiter_bytes
+    async for raw_bytes in self.aiter_raw():
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_models.py", line 1055, in aiter_raw
+    async for raw_stream_bytes in self.stream:
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_client.py", line 176, in __aiter__
+    async for chunk in self._stream:
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 271, in __aiter__
+    async for part in self._httpcore_stream:
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/connection_pool.py", line 407, in __aiter__
+    raise exc from None
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/connection_pool.py", line 403, in __aiter__
+    async for part in self._stream:
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/http11.py", line 342, in __aiter__
+    raise exc
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/http11.py", line 334, in __aiter__
+    async for chunk in self._connection._receive_response_body(**kwargs):
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/http11.py", line 203, in _receive_response_body
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/httpcore/_backends/anyio.py", line 35, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1431, in receive
+    await self._protocol.read_event.wait()
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/evaluation/run.py", line 373, in <module>
+    asyncio.run(main())
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/grigorijurev/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

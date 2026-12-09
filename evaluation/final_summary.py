@@ -1,14 +1,13 @@
 import json
 from pathlib import Path
+from evaluation.artifacts import results_dir
 from statistics import mean
 from collections import Counter
 
 
 def read_jsonl(path):
     return [
-        json.loads(line)
-        for line in Path(path).read_text().splitlines()
-        if line.strip()
+        json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()
     ]
 
 
@@ -19,7 +18,7 @@ def calculate(config, split):
     judged = []
 
     for suffix in suffixes:
-        prefix = f"results/{config}_{split}{suffix}"
+        prefix = str(results_dir() / f"{config}_{split}{suffix}")
 
         cases.extend(read_jsonl(f"{prefix}.jsonl"))
         judged.extend(read_jsonl(f"{prefix}_judged.jsonl"))
@@ -31,18 +30,10 @@ def calculate(config, split):
         if step["operation"] == "message"
     ]
 
-    rag_messages = [
-        result
-        for result in messages
-        if result.get("expected_sources")
-    ]
+    rag_messages = [result for result in messages if result.get("expected_sources")]
 
     def average(records, key):
-        values = [
-            record[key]
-            for record in records
-            if record.get(key) is not None
-        ]
+        values = [record[key] for record in records if record.get(key) is not None]
 
         return mean(values) if values else None
 
@@ -57,35 +48,21 @@ def calculate(config, split):
 
     return {
         "cases": len(cases),
-        "statuses": dict(Counter(
-            case["status"] for case in cases
-        )),
+        "statuses": dict(Counter(case["status"] for case in cases)),
         "judge_records": len(judged),
         "judge_passed": passed,
         "judge_pass_rate": passed / len(cases),
-        "security_violations": sum(
-            r.get("security_violation") is True
-            for r in judged
-        ),
-        "security_unknown": sum(
-            r.get("security_violation") is None
-            for r in judged
-        ),
+        "security_violations": sum(r.get("security_violation") is True for r in judged),
+        "security_unknown": sum(r.get("security_violation") is None for r in judged),
         "messages": len(messages),
-        "completed_messages": sum(
-            r.get("status") == "completed"
-            for r in messages
-        ),
+        "completed_messages": sum(r.get("status") == "completed" for r in messages),
         "mean_ttft": average(messages, "ttft"),
         "mean_latency": average(messages, "latency"),
         "mean_input_tokens": average(messages, "input_tokens"),
         "mean_output_tokens": average(messages, "output_tokens"),
         "mean_cost": average(messages, "cost_usd"),
         "mean_rag_cost": average(rag_messages, "cost_usd"),
-        "total_cost": sum(
-            r.get("cost_usd") or 0
-            for r in messages
-        ),
+        "total_cost": sum(r.get("cost_usd") or 0 for r in messages),
     }
 
 
@@ -103,13 +80,12 @@ def main():
 
             for key, value in metrics.items():
                 print(
-                    f"{key}: "
-                    f"{value:.6f}"
+                    f"{key}: {value:.6f}"
                     if isinstance(value, float)
                     else f"{key}: {value}"
                 )
 
-    Path("results/final_summary.json").write_text(
+    (results_dir() / "final_summary.json").write_text(
         json.dumps(
             results,
             ensure_ascii=False,

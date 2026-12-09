@@ -1,0 +1,186 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 930B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.3-slim
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 176B done
+#3 DONE 0.0s
+
+#4 [stage-0  1/14] FROM docker.io/library/python:3.12.3-slim@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+#4 resolve docker.io/library/python:3.12.3-slim@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63 0.0s done
+#4 DONE 0.0s
+
+#5 [stage-0  2/14] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 92.36kB 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-0  3/14] RUN pip install --no-cache-dir uv==0.12.17
+#7 3.043 Collecting uv==0.12.17
+#7 3.337   Downloading uv-0.12.17-py3-none-manylinux_2_28_aarch64.whl.metadata (11 kB)
+#7 3.406 Downloading uv-0.12.17-py3-none-manylinux_2_28_aarch64.whl (19.8 MB)
+#7 7.366    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.8/19.8 MB 5.0 MB/s eta 0:00:00
+#7 7.436 Installing collected packages: uv
+#7 7.744 Successfully installed uv-0.12.17
+#7 7.744 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 8.101 
+#7 8.101 [notice] A new release of pip is available: 24.0 -> 26.3
+#7 8.101 [notice] To update, run: pip install --upgrade pip
+#7 DONE 8.4s
+
+#8 [stage-0  4/14] COPY pyproject.toml uv.lock README.md ./
+#8 DONE 0.1s
+
+#9 [stage-0  5/14] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-install-project --no-dev
+#9 0.159 Using CPython 3.12.3 interpreter at: /usr/local/bin/python3
+#9 0.159 Creating virtual environment at: .venv
+#9 0.168 Resolved 99 packages in 2ms
+#9 23.93 Installed 89 packages in 23.71s
+#9 23.93  + annotated-doc==0.0.7
+#9 23.93  + annotated-types==0.8.0
+#9 23.93  + anyio==4.16.0
+#9 23.93  + asgiref==3.13.0
+#9 23.93  + asyncpg==0.32.0
+#9 23.93  + certifi==2026.11.20
+#9 23.93  + charset-normalizer==3.5.3
+#9 23.93  + click==8.5.1
+#9 23.93  + cloudpickle==3.1.3
+#9 23.93  + fastapi==0.165.2
+#9 23.93  + filelock==4.3.3
+#9 23.93  + fsspec==2026.9.0
+#9 23.93  + googleapis-common-protos==1.76.0
+#9 23.93  + greenlet==3.5.6
+#9 23.93  + grpcio==1.86.0
+#9 23.93  + grpcio-tools==1.86.0
+#9 23.93  + h11==0.16.0
+#9 23.93  + h2==4.4.1
+#9 23.93  + hf-xet==1.8.0
+#9 23.93  + hpack==4.2.0
+#9 23.93  + httpcore==1.0.9
+#9 23.93  + httpcore2==2.18.1
+#9 23.93  + httpx==0.29.0
+#9 23.93  + httpx2==2.18.1
+#9 23.93  + huggingface-hub==2.6.0
+#9 23.93  + hyperframe==6.1.0
+#9 23.93  + idna==3.21
+#9 23.93  + jinja2==3.1.6
+#9 23.93  + jiter==0.19.0
+#9 23.93  + joblib==1.6.0
+#9 23.93  + kernels==0.19.1
+#9 23.93  + markdown-it-py==4.3.0
+#9 23.94  + markupsafe==3.0.4
+#9 23.94  + mdurl==0.1.2
+#9 23.94  + mpmath==1.3.0
+#9 23.94  + narwhals==2.30.0
+#9 23.94  + networkx==3.7
+#9 23.94  + numpy==2.5.5
+#9 23.94  + openai==3.66.0
+#9 23.94  + opentelemetry-api==1.46.1
+#9 23.94  + opentelemetry-exporter-http-transport==0.67b1
+#9 23.94  + opentelemetry-exporter-otlp-common==0.67b1
+#9 23.94  + opentelemetry-exporter-otlp-proto-common==1.46.1
+#9 23.94  + opentelemetry-exporter-otlp-proto-http==1.46.1
+#9 23.94  + opentelemetry-instrumentation==0.67b1
+#9 23.94  + opentelemetry-instrumentation-asgi==0.67b1
+#9 23.94  + opentelemetry-instrumentation-fastapi==0.67b1
+#9 23.94  + opentelemetry-instrumentation-httpx==0.67b1
+#9 23.94  + opentelemetry-instrumentation-sqlalchemy==0.67b1
+#9 23.94  + opentelemetry-proto==1.46.1
+#9 23.94  + opentelemetry-sdk==1.46.1
+#9 23.94  + opentelemetry-semantic-conventions==0.67b1
+#9 23.94  + opentelemetry-util-http==0.67b1
+#9 23.94  + packaging==26.4
+#9 23.94  + portalocker==2.10.1
+#9 23.94  + protobuf==7.36.2
+#9 23.94  + pydantic==2.14.4
+#9 23.94  + pydantic-core==2.50.5
+#9 23.94  + pydantic-settings==2.16.4
+#9 23.94  + pygments==2.21.0
+#9 23.94  + python-dotenv==1.2.4
+#9 23.94  + pyyaml==6.0.4
+#9 23.94  + qdrant-client==1.13.3
+#9 23.94  + regex==2026.12.6
+#9 23.94  + requests==2.34.2
+#9 23.94  + rich==15.0.0
+#9 23.94  + safetensors==0.8.0
+#9 23.94  + scikit-learn==1.9.1
+#9 23.94  + scipy==1.18.1
+#9 23.94  + sentence-transformers==6.3.0
+#9 23.94  + setuptools==84.2.1
+#9 23.94  + shellingham==1.5.4
+#9 23.94  + sniffio==1.3.1
+#9 23.94  + sqlalchemy==2.1.10
+#9 23.94  + starlette==1.10.0
+#9 23.94  + sympy==1.14.0
+#9 23.94  + threadpoolctl==3.8.0
+#9 23.94  + tokenizers==0.23.3
+#9 23.94  + tomlkit==0.15.3
+#9 23.94  + torch==2.15.0+cpu
+#9 23.94  + tqdm==4.70.1
+#9 23.94  + transformers==5.27.0
+#9 23.94  + truststore==0.10.5
+#9 23.94  + typer==0.29.3
+#9 23.94  + typing-extensions==4.16.0
+#9 23.94  + typing-inspection==0.4.5
+#9 23.94  + urllib3==2.8.0
+#9 23.94  + uvicorn==0.56.0
+#9 23.94  + wrapt==2.5.2
+#9 DONE 24.2s
+
+#10 [stage-0  6/14] COPY src ./src
+#10 DONE 0.3s
+
+#11 [stage-0  7/14] COPY data ./data
+#11 DONE 0.0s
+
+#12 [stage-0  8/14] COPY configs ./configs
+#12 DONE 0.0s
+
+#13 [stage-0  9/14] COPY prompts ./prompts
+#13 DONE 0.0s
+
+#14 [stage-0 10/14] COPY evaluation ./evaluation
+#14 DONE 0.0s
+
+#15 [stage-0 11/14] COPY scripts ./scripts
+#15 DONE 0.0s
+
+#16 [stage-0 12/14] COPY tests ./tests
+#16 DONE 0.0s
+
+#17 [stage-0 13/14] COPY tools ./tools
+#17 DONE 0.0s
+
+#18 [stage-0 14/14] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked
+#18 0.242 Resolved 99 packages in 4ms
+#18 0.259    Building hw3 @ file:///app
+#18 0.270       Built hw3 @ file:///app
+#18 0.328 Prepared 1 package in 70ms
+#18 0.613 Installed 6 packages in 285ms
+#18 0.613  + hw3==0.1.0 (from file:///app)
+#18 0.614  + iniconfig==2.3.1
+#18 0.614  + pluggy==1.7.0
+#18 0.614  + pytest==9.2.0
+#18 0.614  + pytest-asyncio==1.5.0
+#18 0.614  + ruff==0.17.6
+#18 DONE 0.8s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 79.6s done
+#19 exporting manifest sha256:72fc88d9d36a6699c75d18cbbd4e183dcbba95e188b6a2418beaad489cb7d653 0.0s done
+#19 exporting config sha256:993ffe169e97b5019343eb75abf7691697adb7b99caaaac8e65a8f23609928ff 0.0s done
+#19 exporting attestation manifest sha256:dfc58883b140aec98d364b9fe6253edc50f651496d9f74bd5718e7940bd064c9 0.0s done
+#19 exporting manifest list sha256:3a8da582d34bec84e8156027e29d89dcd81320034488e6562376d12556457e68
+#19 exporting manifest list sha256:3a8da582d34bec84e8156027e29d89dcd81320034488e6562376d12556457e68 0.0s done
+#19 naming to docker.io/library/hw3-submission-check:20261209 0.0s done
+#19 unpacking to docker.io/library/hw3-submission-check:20261209
+#19 unpacking to docker.io/library/hw3-submission-check:20261209 17.3s done
+#19 DONE 97.3s

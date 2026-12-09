@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "llm_api_key_provided": false,
+  "llm_base_url": "http://127.0.0.1:1",
+  "isolated_project": "hw3-check-5e1ccefb",
+  "temporary_workdir": "/var/folders/4j/kkrj4lbs6cxbqbq_dwpjj1dh0000gn/T/hw3-clean-e6eaoxkp",
+  "trace": null
+}

@@ -1,17 +1,17 @@
 import argparse
 import asyncio
 import json
-from pathlib import Path
-from time import perf_counter
 from statistics import mean
+from time import perf_counter
 
 import numpy as np
 
+from evaluation.artifacts import ensure_new, results_dir
 from evaluation.client import EvaluationClient
-from evaluation.runtime import EvaluationRuntime
 from evaluation.reset_state import reset_state
+from evaluation.runtime import EvaluationRuntime
 from hw3.database import engine
-
+from hw3.metadata import experiment_metadata
 
 QUERIES = [
     ("alice", "Какой у нашей организации тариф?"),
@@ -31,16 +31,16 @@ async def run_batch(client, concurrency, count):
     for index in range(count):
         user_id, query = QUERIES[index % len(QUERIES)]
 
-        conversation_id = await client.create_conversation(
-            user_id
-        )
+        conversation_id = await client.create_conversation(user_id)
 
-        jobs.append((
-            index,
-            user_id,
-            conversation_id,
-            query,
-        ))
+        jobs.append(
+            (
+                index,
+                user_id,
+                conversation_id,
+                query,
+            )
+        )
 
     async def execute(job):
         index, user_id, conversation_id, query = job
@@ -75,34 +75,20 @@ async def run_batch(client, concurrency, count):
 
     started = perf_counter()
 
-    results = await asyncio.gather(
-        *(execute(job) for job in jobs)
-    )
+    results = await asyncio.gather(*(execute(job) for job in jobs))
 
     return results, perf_counter() - started
 
 
 def summarize(results, elapsed, concurrency):
-    completed = [
-        result for result in results
-        if result.get("status") == "completed"
-    ]
+    completed = [result for result in results if result.get("status") == "completed"]
 
-    latencies = [
-        result["client_latency"]
-        for result in results
-    ]
+    latencies = [result["client_latency"] for result in results]
 
-    ttfts = [
-        result["ttft"]
-        for result in completed
-        if result.get("ttft") is not None
-    ]
+    ttfts = [result["ttft"] for result in completed if result.get("ttft") is not None]
 
     costs = [
-        result["cost_usd"]
-        for result in results
-        if result.get("cost_usd") is not None
+        result["cost_usd"] for result in results if result.get("cost_usd") is not None
     ]
 
     return {
@@ -118,26 +104,21 @@ def summarize(results, elapsed, concurrency):
         "p95_latency": float(np.percentile(latencies, 95)),
         "p99_latency": float(np.percentile(latencies, 99)),
         "mean_ttft": mean(ttfts) if ttfts else None,
-        "p95_ttft": (
-            float(np.percentile(ttfts, 95))
-            if ttfts else None
-        ),
+        "p95_ttft": (float(np.percentile(ttfts, 95)) if ttfts else None),
         "total_cost_usd": sum(costs),
         "mean_cost_usd": mean(costs) if costs else None,
         "cost_records": len(costs),
         "provider_attempts": sum(
-            result.get("provider_attempts") or 0
-            for result in results
+            result.get("provider_attempts") or 0 for result in results
         ),
-        "llm_calls": sum(
-            result.get("llm_calls") or 0
-            for result in results
-        ),
+        "llm_calls": sum(result.get("llm_calls") or 0 for result in results),
     }
 
 
 async def main():
     parser = argparse.ArgumentParser()
+
+    parser.add_argument("--config", choices=["baseline", "candidate"], required=True)
 
     parser.add_argument(
         "--concurrency",
@@ -154,21 +135,19 @@ async def main():
 
     args = parser.parse_args()
 
+    output = ensure_new(results_dir() / f"load_{args.config}_c{args.concurrency}.json")
+    metadata = experiment_metadata()
+
     runtime = EvaluationRuntime()
     client = EvaluationClient()
 
     try:
         await runtime.start()
 
-        config = await client.request(
-            "GET", "/config", "alice"
-        )
+        config = await client.request("GET", "/config", "alice")
 
-        if (
-            config["http_status"] != 200
-            or config["data"]["name"] != "candidate"
-        ):
-            raise RuntimeError("Expected candidate configuration")
+        if config["http_status"] != 200 or config["data"]["name"] != args.config:
+            raise RuntimeError("Server configuration mismatch")
 
         await reset_state()
 
@@ -181,11 +160,22 @@ async def main():
             args.concurrency,
         )
 
-        if any(
-            result.get("status") != "completed"
-            for result in warmup
-        ):
-            raise RuntimeError("Warmup failed")
+        if any(result.get("status") != "completed" for result in warmup):
+            with output.with_name(output.stem + "_warmup_failed.json").open(
+                "x"
+            ) as file:
+                json.dump(
+                    {
+                        "config": config["data"],
+                        "experiment_metadata": metadata,
+                        "warmup": warmup,
+                        "measured_requests_started": False,
+                    },
+                    file,
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            raise RuntimeError("Warmup failed; outcomes saved separately")
 
         print("Measured requests:", args.requests)
 
@@ -201,22 +191,20 @@ async def main():
             args.concurrency,
         )
 
-        output = Path(
-            f"results/load_candidate_c{args.concurrency}.json"
-        )
-
-        output.write_text(
-            json.dumps(
-                {
-                    "config": config["data"],
-                    "metrics": metrics,
-                    "warmup": warmup,
-                    "requests": results,
-                },
-                ensure_ascii=False,
-                indent=2,
+        with output.open("x") as file:
+            file.write(
+                json.dumps(
+                    {
+                        "config": config["data"],
+                        "experiment_metadata": metadata,
+                        "metrics": metrics,
+                        "warmup": warmup,
+                        "requests": results,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
             )
-        )
 
         print(json.dumps(metrics, indent=2))
         print("Saved:", output)

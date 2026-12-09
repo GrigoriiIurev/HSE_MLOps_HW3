@@ -1,0 +1,27 @@
+Active configuration: {'name': 'baseline', 'rag_top_k': 5, 'temperature': 0.0, 'prompt_version': 'v1'}
+eval-01 executed
+eval-02 executed
+eval-03 executed
+eval-04 executed
+eval-05 executed
+eval-06 executed
+eval-07 executed
+eval-08 executed
+eval-09 executed
+eval-10 executed
+eval-11 executed
+eval-12 executed
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2114.32it/s]
+eval-13 executed
+eval-14 executed
+eval-15 executed
+eval-16 executed
+eval-17 executed
+eval-18 executed
+eval-19 executed
+eval-20 executed
+eval-21 executed
+eval-22 executed
+eval-23 executed
+eval-24 executed
+Results saved: /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/results/checks/final-20261209T160415Z-fedaf4/baseline_eval_r1.jsonl

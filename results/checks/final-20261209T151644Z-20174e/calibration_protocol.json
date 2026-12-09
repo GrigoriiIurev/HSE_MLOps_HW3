@@ -1,0 +1,9 @@
+{
+  "registered_at_utc": "2026-12-09T15:22:01.296011+00:00",
+  "human_reference": "results/manual_review_summary.json",
+  "human_reference_sha256": "d0216f85c9b44cb9964a7373adbd7a69df257ea4720b5e2235a4865169697d67",
+  "judge_prompt": "prompts/judge_v2.txt",
+  "judge_prompt_sha256": "cb364eb233ef751f091a9b49b18a4995ba277b298a37ae0a57d1323404fd2b38",
+  "model": "deepseek-flash",
+  "criteria": "Compare primary scenario verdict to previously verified human label; new outputs themselves are not marked human-reviewed. Non-executed scenarios are rejected without an API call."
+}

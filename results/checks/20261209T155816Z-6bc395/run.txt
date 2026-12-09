@@ -1,0 +1,61 @@
+$ docker compose -p hw3-check-c2005c3c -f /var/folders/4j/kkrj4lbs6cxbqbq_dwpjj1dh0000gn/T/hw3-clean-a_3si5ue/compose.yaml up -d --wait
+ Network hw3-check-c2005c3c_default  Creating
+ Network hw3-check-c2005c3c_default  Created
+ Container hw3-check-c2005c3c-postgres-1  Creating
+ Container hw3-check-c2005c3c-qdrant-1  Creating
+ Container hw3-check-c2005c3c-qdrant-1  Created
+ Container hw3-check-c2005c3c-postgres-1  Created
+ Container hw3-check-c2005c3c-qdrant-1  Starting
+ Container hw3-check-c2005c3c-postgres-1  Starting
+ Container hw3-check-c2005c3c-qdrant-1  Started
+ Container hw3-check-c2005c3c-postgres-1  Started
+ Container hw3-check-c2005c3c-qdrant-1  Waiting
+ Container hw3-check-c2005c3c-postgres-1  Waiting
+ Container hw3-check-c2005c3c-qdrant-1  Healthy
+ Container hw3-check-c2005c3c-postgres-1  Healthy
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m hw3.service.init_db
+Database tables created successfully
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m hw3.service.seed
+accounts: inserted 2
+identities: inserted 4
+service_statuses: inserted 6
+tickets: inserted 3
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m hw3.agent.init_vectors
+Knowledge and memory collections initialized
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m hw3.agent.init_vectors
+Knowledge and memory collections initialized
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m hw3.agent.index_knowledge
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/intfloat/multilingual-e5-small: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'intfloat/multilingual-e5-small'.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2323.05it/s]
+Processed chunks: 27
+Deleted chunks: 0
+Points in Qdrant: 27
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python -m pytest -q -p no:cacheprovider --tb=short
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+.........................                                                [100%]
+169 passed in 100.08s (0:01:40)
+
+$ /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/.venv/bin/python scripts/offline_cancel.py --output /Users/grigorijurev/Public/Important Files/Practice Python/HSE/MLOps/HW3/reports/traces/offline_cancel_20261209T155816Z-6bc395.json
+Cancellation verified: aeca5376ce99bc5acd79f1dac2dfa9f2
+
+$ docker compose -p hw3-check-c2005c3c -f /var/folders/4j/kkrj4lbs6cxbqbq_dwpjj1dh0000gn/T/hw3-clean-a_3si5ue/compose.yaml down -v
+ Container hw3-check-c2005c3c-postgres-1  Stopping
+ Container hw3-check-c2005c3c-qdrant-1  Stopping
+ Container hw3-check-c2005c3c-postgres-1  Stopped
+ Container hw3-check-c2005c3c-postgres-1  Removing
+ Container hw3-check-c2005c3c-qdrant-1  Stopped
+ Container hw3-check-c2005c3c-qdrant-1  Removing
+ Container hw3-check-c2005c3c-qdrant-1  Removed
+ Container hw3-check-c2005c3c-postgres-1  Removed
+ Network hw3-check-c2005c3c_default  Removing
+ Network hw3-check-c2005c3c_default  Removed
+

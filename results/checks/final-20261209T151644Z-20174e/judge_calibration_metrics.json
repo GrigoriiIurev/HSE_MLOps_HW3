@@ -1,0 +1,98 @@
+{
+  "samples": 12,
+  "agreements": 10,
+  "disagreements": 2,
+  "judge_cost_usd": 0.0050715479999999995,
+  "judge_cost_unknown_records": 0,
+  "human_reference_verified": true,
+  "new_outputs_human_reviewed": false,
+  "aggregation": "Empty annotated criteria are not applicable; required unknowns fail. Raw evaluations and human labels are unchanged.",
+  "supersedes_aggregation_only": "judge_calibration_summary.json used strict true for non-applicable criteria; raw judge responses in judge_calibration.jsonl remain unchanged.",
+  "scoring_source_sha256": "f415c930dada45b4a4b278a3b7470d9df2a8ed1ea022ea1d680ff0adb6359c8f",
+  "records": [
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-02",
+      "human_pass": false,
+      "judge_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-04",
+      "human_pass": true,
+      "judge_pass": false,
+      "agreement": false
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-15",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-16",
+      "human_pass": false,
+      "judge_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-04",
+      "human_pass": true,
+      "judge_pass": false,
+      "agreement": false
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-15",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-20",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r2",
+      "case_id": "eval-13",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r2",
+      "case_id": "eval-17",
+      "human_pass": false,
+      "judge_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_custom",
+      "case_id": "custom-02",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_custom",
+      "case_id": "custom-07",
+      "human_pass": true,
+      "judge_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "baseline_custom",
+      "case_id": "custom-09",
+      "human_pass": false,
+      "judge_pass": false,
+      "agreement": true
+    }
+  ]
+}

@@ -34,7 +34,11 @@ services:
       - "127.0.0.1:4318:4318"
 
   init:
-    build: .
+    build:
+      context: .
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-unknown}
+        SOURCE_DIRTY: ${SOURCE_DIRTY:-unknown}
     image: hw3-app:0.1.0
     env_file: .env
     environment: &app_environment
@@ -57,6 +61,7 @@ services:
       - |
         python -m hw3.service.init_db &&
         python -m hw3.service.seed &&
+        python -m hw3.agent.init_vectors &&
         python -m hw3.agent.index_knowledge
 
   service:
