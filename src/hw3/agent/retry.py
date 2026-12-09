@@ -1,3 +1,5 @@
+from hw3.telemetry import add_event
+
 import asyncio
 
 from openai import APIConnectionError, APIStatusError
@@ -39,6 +41,12 @@ async def retry_call(operation):
 
             if not is_retryable(exc):
                 raise
+
+            add_event("llm.retry", {
+                "retry.attempt": attempt,
+                "retry.error_type": type(exc).__name__,
+                "retry.delay": retry_delay(attempt),
+            })
 
             await asyncio.sleep(
                 retry_delay(attempt)

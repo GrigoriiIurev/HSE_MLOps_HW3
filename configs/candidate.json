@@ -1,0 +1,6 @@
+{
+    "name": "candidate",
+    "rag_top_k": 3,
+    "temperature": 0.0,
+    "prompt_version": "v1"
+}

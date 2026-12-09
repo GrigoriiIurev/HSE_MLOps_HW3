@@ -1,3 +1,5 @@
+from hw3.telemetry import traced
+
 import hashlib
 import json
 import secrets
@@ -5,6 +7,8 @@ from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 import httpx
+
+from hw3.agent.faults import fault_transport
 from sqlalchemy import select, update
 
 from hw3.agent.models import Conversation, TicketConfirmation
@@ -52,6 +56,7 @@ def validate_user_token(user_id, token):
         raise PermissionError("Invalid user credentials")
 
 
+@traced("ticket.propose")
 async def propose_ticket(
     user_id: str,
     conversation_id: str,
@@ -106,6 +111,7 @@ async def propose_ticket(
     }
 
 
+@traced("ticket.confirm")
 async def confirm_ticket(
     user_id: str,
     conversation_id: str,
@@ -166,6 +172,7 @@ async def confirm_ticket(
         raise ConfirmationConflict("Confirmation expired")
 
     async with httpx.AsyncClient(
+        **fault_transport(),
         base_url=settings.service_url,
         timeout=10,
         headers={

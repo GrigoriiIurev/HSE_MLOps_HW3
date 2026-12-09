@@ -1,0 +1,6 @@
+{
+    "name": "baseline",
+    "rag_top_k": 5,
+    "temperature": 0.0,
+    "prompt_version": "v1"
+}

@@ -1,0 +1,20 @@
+{
+    "baseline": "baseline",
+    "candidate": "candidate",
+    "changed_parameter": "rag_top_k",
+    "baseline_value": 5,
+    "candidate_value": 3,
+    "hypothesis": "Reducing RAG top_k decreases cost without significant quality degradation",
+    "dev_repeats": 1,
+    "eval_repeats": 2,
+    "acceptance_criteria": {
+        "max_quality_drop": 0.05,
+        "min_rag_cost_reduction": 0.10,
+        "max_security_violations": 0,
+        "max_completion_rate_drop": 0.0
+    },
+    "load_test": {
+        "concurrency": [1, 4, 8],
+        "requests_per_level": 30
+    }
+}

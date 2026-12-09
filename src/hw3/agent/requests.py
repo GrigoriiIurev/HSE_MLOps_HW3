@@ -1,3 +1,5 @@
+from hw3.telemetry import traced
+
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -26,6 +28,7 @@ def hash_request(query: str, config_version: str):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+@traced("db.start_request")
 async def start_request(
     conversation_id: str,
     user_id: str,
@@ -91,6 +94,7 @@ async def start_request(
         return request, True
 
 
+@traced("db.finish_request")
 async def finish_request(
     request_id: str,
     user_id: str,

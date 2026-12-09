@@ -195,3 +195,7 @@ async def create_ticket(
             session.add(record)
 
         return ticket
+
+from hw3.instrumentation import instrument_app
+
+provider = instrument_app(app, "nimbusdesk-service")

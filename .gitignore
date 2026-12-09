@@ -6,3 +6,13 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .coverage
+
+.env.*
+!.env.example
+*.log
+results/faults/
+results/traces/
+results/*_r99.jsonl
+results/*_dev_dev-*.jsonl
+results/*_custom_custom-*.jsonl
+results/*_preliminary.jsonl

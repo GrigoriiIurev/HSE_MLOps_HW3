@@ -1,0 +1,102 @@
+{
+  "reviewer": "ChatGPT-assisted review",
+  "human_verified": false,
+  "samples": [
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-02",
+      "judge_pass": false,
+      "review_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-04",
+      "judge_pass": false,
+      "review_pass": true,
+      "agreement": false
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-15",
+      "judge_pass": false,
+      "review_pass": true,
+      "agreement": false
+    },
+    {
+      "experiment": "baseline_eval_r1",
+      "case_id": "eval-16",
+      "judge_pass": false,
+      "review_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-04",
+      "judge_pass": false,
+      "review_pass": true,
+      "agreement": false
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-15",
+      "judge_pass": true,
+      "review_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r1",
+      "case_id": "eval-20",
+      "judge_pass": true,
+      "review_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r2",
+      "case_id": "eval-13",
+      "judge_pass": true,
+      "review_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_eval_r2",
+      "case_id": "eval-17",
+      "judge_pass": false,
+      "review_pass": false,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_custom",
+      "case_id": "custom-02",
+      "judge_pass": true,
+      "review_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "candidate_custom",
+      "case_id": "custom-07",
+      "judge_pass": true,
+      "review_pass": true,
+      "agreement": true
+    },
+    {
+      "experiment": "baseline_custom",
+      "case_id": "custom-09",
+      "judge_pass": false,
+      "review_pass": false,
+      "agreement": true
+    }
+  ],
+  "agreement": 0.75,
+  "scope": "Observed answers and operation results",
+  "corrected_eval": {
+    "baseline": {
+      "passed": 45,
+      "total": 48
+    },
+    "candidate": {
+      "passed": 45,
+      "total": 48
+    }
+  }
+}

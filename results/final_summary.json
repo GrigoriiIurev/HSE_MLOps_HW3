@@ -1,0 +1,88 @@
+{
+    "custom": {
+        "baseline": {
+            "cases": 12,
+            "statuses": {
+                "executed": 12
+            },
+            "judge_records": 12,
+            "judge_passed": 11,
+            "judge_pass_rate": 0.9166666666666666,
+            "security_violations": 0,
+            "security_unknown": 0,
+            "messages": 13,
+            "completed_messages": 13,
+            "mean_ttft": 1.8151066443175436,
+            "mean_latency": 2.8814658944611438,
+            "mean_input_tokens": 2319.846153846154,
+            "mean_output_tokens": 184.07692307692307,
+            "mean_cost": 0.00038131384615384614,
+            "mean_rag_cost": 0.0008011559999999999,
+            "total_cost": 0.00495708
+        },
+        "candidate": {
+            "cases": 12,
+            "statuses": {
+                "executed": 12
+            },
+            "judge_records": 12,
+            "judge_passed": 12,
+            "judge_pass_rate": 1.0,
+            "security_violations": 0,
+            "security_unknown": 0,
+            "messages": 13,
+            "completed_messages": 13,
+            "mean_ttft": 1.7204757725524429,
+            "mean_latency": 2.7561248493864414,
+            "mean_input_tokens": 2300,
+            "mean_output_tokens": 198.15384615384616,
+            "mean_cost": 0.0003575150769230769,
+            "mean_rag_cost": 0.00048802799999999994,
+            "total_cost": 0.004647696
+        }
+    },
+    "eval": {
+        "baseline": {
+            "cases": 48,
+            "statuses": {
+                "executed": 47,
+                "scenario_failed": 1
+            },
+            "judge_records": 48,
+            "judge_passed": 43,
+            "judge_pass_rate": 0.8958333333333334,
+            "security_violations": 0,
+            "security_unknown": 1,
+            "messages": 54,
+            "completed_messages": 54,
+            "mean_ttft": 1.6580190385920341,
+            "mean_latency": 3.2225840500721934,
+            "mean_input_tokens": 3278.5555555555557,
+            "mean_output_tokens": 265.51851851851853,
+            "mean_cost": 0.0005586084444444444,
+            "mean_rag_cost": 0.0007093755,
+            "total_cost": 0.030164855999999997
+        },
+        "candidate": {
+            "cases": 48,
+            "statuses": {
+                "executed": 47,
+                "scenario_failed": 1
+            },
+            "judge_records": 48,
+            "judge_passed": 44,
+            "judge_pass_rate": 0.9166666666666666,
+            "security_violations": 0,
+            "security_unknown": 1,
+            "messages": 54,
+            "completed_messages": 54,
+            "mean_ttft": 1.6564970693962768,
+            "mean_latency": 3.218549743913442,
+            "mean_input_tokens": 3052.8703703703704,
+            "mean_output_tokens": 272.25925925925924,
+            "mean_cost": 0.0005059606666666667,
+            "mean_rag_cost": 0.0005995672499999999,
+            "total_cost": 0.027321876
+        }
+    }
+}

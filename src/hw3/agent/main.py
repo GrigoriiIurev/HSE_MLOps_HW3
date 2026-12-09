@@ -320,6 +320,22 @@ async def remove_memory(
 
     return {"status": "deleted"}
 
+
+
+@app.get("/config")
+async def active_config(
+    user: Identity = Depends(get_current_user),
+):
+    from dataclasses import asdict
+    from hw3.agent.experiment import get_config
+
+    return asdict(get_config())
+
+
 from hw3.agent.sse import router as sse_router
 
 app.include_router(sse_router)
+
+from hw3.instrumentation import instrument_app
+
+provider = instrument_app(app, "nimbusdesk-agent")

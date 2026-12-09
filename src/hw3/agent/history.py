@@ -1,3 +1,5 @@
+from hw3.telemetry import traced
+
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -6,6 +8,7 @@ from hw3.agent.models import Conversation, Message
 from hw3.database import SessionLocal
 
 
+@traced("db.create_conversation")
 async def create_conversation(user_id: str):
     conversation = Conversation(
         conversation_id=uuid4().hex,
@@ -33,6 +36,7 @@ async def get_conversation(session, conversation_id, user_id):
     return conversation
 
 
+@traced("db.history")
 async def get_history(
     conversation_id: str,
     user_id: str,

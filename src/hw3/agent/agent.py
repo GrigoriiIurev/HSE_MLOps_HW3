@@ -1,3 +1,6 @@
+from hw3.agent.context_audit import audit_context
+from hw3.telemetry import traced
+
 import json
 from pathlib import Path
 from time import perf_counter
@@ -22,6 +25,7 @@ MAX_REPEATED_CALLS = 2
 MAX_MEMORY_FACTS = 3
 
 
+@traced("agent.run")
 async def run_agent(
     query: str,
     user: Identity,
@@ -35,7 +39,7 @@ async def run_agent(
     async def publish(event, data):
         nonlocal ttft
 
-        if event == "delta" and data.get("content"):
+        if event in {"delta", "message"} and data.get("content"):
             if ttft is None:
                 ttft = perf_counter() - start
 
@@ -126,6 +130,8 @@ async def run_agent(
         }
 
     for _ in range(MAX_STEPS):
+        audit_context(messages)
+
         if emit is None:
             response = await generate(
                 messages,

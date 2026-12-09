@@ -1,0 +1,34 @@
+{
+    "baseline": {
+        "cases": 24,
+        "executed_cases": 24,
+        "messages": 27,
+        "rag_messages": 16,
+        "completion_rate": 1.0,
+        "tools_accuracy": 1.0,
+        "source_accuracy": 1.0,
+        "mean_input_tokens": 3033.037037037037,
+        "mean_output_tokens": 250.8148148148148,
+        "mean_ttft": 1.9784998566447758,
+        "mean_latency": 3.6729922468506695,
+        "mean_cost_usd": 0.00047084733333333336,
+        "mean_rag_cost_usd": 0.000612164625,
+        "total_cost_usd": 0.012712878
+    },
+    "candidate": {
+        "cases": 24,
+        "executed_cases": 23,
+        "messages": 26,
+        "rag_messages": 15,
+        "completion_rate": 1.0,
+        "tools_accuracy": 1.0,
+        "source_accuracy": 1.0,
+        "mean_input_tokens": 3005.9615384615386,
+        "mean_output_tokens": 248.42307692307693,
+        "mean_ttft": 2.2930604078792385,
+        "mean_latency": 3.9192652498448015,
+        "mean_cost_usd": 0.00047041430769230767,
+        "mean_rag_cost_usd": 0.0006115456,
+        "total_cost_usd": 0.012230771999999999
+    }
+}

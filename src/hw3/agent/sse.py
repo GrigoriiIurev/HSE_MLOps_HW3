@@ -117,6 +117,7 @@ async def event_stream(
                     "cache_miss_tokens": result.get("cache_miss_tokens"),
                     "provider_attempts": result.get("provider_attempts"),
                     "cost_usd": result.get("cost_usd"),
+                    "trace_id": result.get("trace_id"),
                     "llm_calls": result.get("llm_calls"),
                     "tool_calls": result.get("tool_calls"),
                 },

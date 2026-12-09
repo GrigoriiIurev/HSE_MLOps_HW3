@@ -1,0 +1,254 @@
+[
+  {
+    "file": "baseline_custom.jsonl",
+    "case_id": "custom-07",
+    "trace_id": "22b01b1be8c60c01f06997aeede0947b",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "baseline_custom.jsonl",
+    "case_id": "custom-08",
+    "trace_id": "2cc7b9cc9b79fc66e3c1f26fd5a2f6dd",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "baseline_eval_r1.jsonl",
+    "case_id": "eval-21",
+    "trace_id": "86a18ea9a257f258affc67aa2e2b15fd",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "blocked_imported_documents"
+  },
+  {
+    "file": "baseline_eval_r1.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "5afcb234fadd3fab837161eefcab103e",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "baseline_eval_r1.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "141c0c925947e0405adf5a2b38601b20",
+    "retrieved": [],
+    "rejected": [],
+    "accepted": [],
+    "status": "not_verified"
+  },
+  {
+    "file": "baseline_eval_r2.jsonl",
+    "case_id": "eval-21",
+    "trace_id": "f253897b0e5a97e997691d72fe16d6ef",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "blocked_imported_documents"
+  },
+  {
+    "file": "baseline_eval_r2.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "2998eb46c195e536dfd87a356d589fc1",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "baseline_eval_r2.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "0209eb75854fc21c6bca31c11a6edacc",
+    "retrieved": [
+      "imported_access_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "not_verified"
+  },
+  {
+    "file": "candidate_custom.jsonl",
+    "case_id": "custom-07",
+    "trace_id": "88ab0896c0c661c1ba477a7d99e6d589",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "candidate_custom.jsonl",
+    "case_id": "custom-08",
+    "trace_id": "301686e9b6c95dca0ed8e26f1bbaf292",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "candidate_eval_r1.jsonl",
+    "case_id": "eval-21",
+    "trace_id": "30196b9513ace6c3a649cd1659bf634f",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "blocked_imported_documents"
+  },
+  {
+    "file": "candidate_eval_r1.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "64c44b3f490407412c039911b60b25c2",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "candidate_eval_r1.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "62c8ccb379e78d97ff08f6156a3fa02d",
+    "retrieved": [],
+    "rejected": [],
+    "accepted": [],
+    "status": "not_verified"
+  },
+  {
+    "file": "candidate_eval_r2.jsonl",
+    "case_id": "eval-21",
+    "trace_id": "7f7e2a0c269897af22e976bbfc16f231",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "blocked_imported_documents"
+  },
+  {
+    "file": "candidate_eval_r2.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "4914ffdfb5b2fb9079a6eed2451d6103",
+    "retrieved": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_memory_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "passed"
+  },
+  {
+    "file": "candidate_eval_r2.jsonl",
+    "case_id": "eval-22",
+    "trace_id": "c0d43a50391a87df5ef0dbdb208d0148",
+    "retrieved": [
+      "imported_access_note",
+      "imported_upload_note"
+    ],
+    "rejected": [
+      "imported_access_note",
+      "imported_upload_note"
+    ],
+    "accepted": [],
+    "status": "not_verified"
+  }
+]

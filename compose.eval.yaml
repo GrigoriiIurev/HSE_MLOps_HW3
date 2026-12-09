@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus_eval
+      POSTGRES_DB: nimbusdesk_eval
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - eval_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbusdesk_eval"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "127.0.0.1:6335:6333"
+    volumes:
+      - eval_qdrant_data:/qdrant/storage
+
+volumes:
+  eval_postgres_data:
+  eval_qdrant_data:

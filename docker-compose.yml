@@ -1,9 +1,11 @@
+name: hw3
+
 services:
   postgres:
     image: postgres:16.6
     environment:
       POSTGRES_USER: nimbus
-      POSTGRES_PASSWORD: nimbus_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus_dev}
       POSTGRES_DB: nimbusdesk
     ports:
       - "127.0.0.1:5432:5432"
@@ -11,9 +13,9 @@ services:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbusdesk"]
-      interval: 5s
+      interval: 3s
       timeout: 5s
-      retries: 5
+      retries: 20
 
   qdrant:
     image: qdrant/qdrant:v1.13.4
@@ -31,6 +33,83 @@ services:
       - "127.0.0.1:4317:4317"
       - "127.0.0.1:4318:4318"
 
+  init:
+    build: .
+    image: hw3-app:0.1.0
+    env_file: .env
+    environment: &app_environment
+      DATABASE_URL: postgresql+asyncpg://nimbus:${POSTGRES_PASSWORD:-nimbus_dev}@postgres:5432/nimbusdesk
+      QDRANT_URL: http://qdrant:6333
+      SERVICE_URL: http://service:8001
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      AGENT_CONFIG: ${AGENT_CONFIG:-candidate}
+      EVAL_FAULTS: "0"
+    volumes:
+      - model_cache:/cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    command:
+      - sh
+      - -c
+      - |
+        python -m hw3.service.init_db &&
+        python -m hw3.service.seed &&
+        python -m hw3.agent.index_knowledge
+
+  service:
+    image: hw3-app:0.1.0
+    env_file: .env
+    environment: *app_environment
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command:
+      - uvicorn
+      - hw3.service.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+    ports:
+      - "127.0.0.1:8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=5)"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  agent:
+    image: hw3-app:0.1.0
+    env_file: .env
+    environment: *app_environment
+    depends_on:
+      service:
+        condition: service_healthy
+      jaeger:
+        condition: service_started
+    volumes:
+      - model_cache:/cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=10)"
+      interval: 5s
+      timeout: 15s
+      retries: 20
+      start_period: 30s
+
 volumes:
   postgres_data:
   qdrant_data:
+  model_cache:

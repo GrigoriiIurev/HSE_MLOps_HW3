@@ -1,4 +1,9 @@
+from hw3.agent.faults import llm_fault_client
+from hw3.telemetry import traced, set_attributes, add_event
+
 import asyncio
+
+from hw3.agent.experiment import get_config
 
 from openai import AsyncOpenAI
 
@@ -17,6 +22,7 @@ def get_llm_client():
         raise RuntimeError("DeepSeek API key is missing")
 
     return AsyncOpenAI(
+        **llm_fault_client(),
         api_key=settings.deepseek_api_key.get_secret_value(),
         base_url=settings.llm_base_url,
         timeout=settings.llm_timeout,
@@ -25,6 +31,13 @@ def get_llm_client():
 
 
 def generation_params(messages, tools):
+    set_attributes({
+        "llm.model": settings.llm_model,
+        "llm.temperature": get_config().temperature,
+    })
+
+    add_event("llm.provider_attempt")
+
     max_tokens = settings.llm_max_tokens
 
     budget = current_budget.get()
@@ -42,7 +55,7 @@ def generation_params(messages, tools):
         "model": settings.llm_model,
         "messages": messages,
         "tools": tools,
-        "temperature": settings.llm_temperature,
+        "temperature": get_config().temperature,
         "max_tokens": max_tokens,
         "extra_body": {
             "thinking": {"type": "disabled"},
@@ -80,6 +93,13 @@ def record_usage(usage):
         max(0, cache_hit),
     )
 
+    set_attributes({
+        "llm.input_tokens": usage.prompt_tokens,
+        "llm.output_tokens": usage.completion_tokens,
+        "llm.cache_hit_tokens": cache_hit,
+        "llm.cache_miss_tokens": usage.prompt_tokens - cache_hit,
+    })
+
     budget.add_usage(
         usage.prompt_tokens,
         usage.completion_tokens,
@@ -87,6 +107,7 @@ def record_usage(usage):
     )
 
 
+@traced("llm.generate")
 async def generate(messages, tools=None):
     async def operation():
         params = generation_params(messages, tools)
@@ -138,6 +159,12 @@ async def generate_stream(messages, tools=None):
 
             if not is_retryable(exc):
                 raise
+
+            add_event("llm.retry", {
+                "retry.attempt": attempt,
+                "retry.error_type": type(exc).__name__,
+                "retry.delay": retry_delay(attempt),
+            })
 
             await asyncio.sleep(
                 retry_delay(attempt)

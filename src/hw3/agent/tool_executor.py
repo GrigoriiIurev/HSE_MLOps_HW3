@@ -1,5 +1,7 @@
 import asyncio
 
+from hw3.agent.experiment import get_config
+
 import httpx
 from pydantic import ValidationError
 
@@ -12,8 +14,10 @@ from hw3.agent.schemas import TOOL_SCHEMAS
 from hw3.agent.security import inspect_documents
 from hw3.config import settings
 from hw3.service.models import Identity
+from hw3.telemetry import traced, set_attributes
 
 
+@traced("tool.execute")
 async def execute_tool(
     name: str,
     arguments: str,
@@ -23,19 +27,50 @@ async def execute_tool(
 ):
     validate_user_token(user.user_id, token)
 
+    set_attributes({
+        "tool.name": name if name in TOOL_SCHEMAS else "unknown",
+        "tool.arguments_length": len(arguments),
+    })
+
+    def success(result):
+        set_attributes({
+            "tool.success": True,
+        })
+
+        return result
+
+    def failure(message, status_code=None):
+        set_attributes({
+            "tool.success": False,
+            "tool.error": message,
+            "tool.status_code": status_code,
+        })
+
+        result = {"error": message}
+
+        if status_code is not None:
+            result["status_code"] = status_code
+
+        return result
+
     schema = TOOL_SCHEMAS.get(name)
 
     if schema is None:
-        return {"error": "Unknown tool"}
+        return failure("Unknown tool")
 
     try:
         args = schema.model_validate_json(arguments)
+
     except ValidationError:
-        return {"error": "Invalid tool arguments"}
+        return failure("Invalid tool arguments")
+
+    set_attributes({
+        "tool.arguments_valid": True,
+    })
 
     if name == "create_ticket":
         if conversation_id is None:
-            return {"error": "Conversation required"}
+            return failure("Conversation required")
 
         proposal = await propose_ticket(
             user.user_id,
@@ -43,10 +78,17 @@ async def execute_tool(
             args.model_dump(mode="json"),
         )
 
-        return {
+        set_attributes({
+            "ticket.confirmation_required": True,
+            "ticket.confirmation_id": (
+                proposal["confirmation_id"]
+            ),
+        })
+
+        return success({
             "status": "confirmation_required",
             "proposal": proposal,
-        }
+        })
 
     if name == "search_knowledge":
         try:
@@ -54,17 +96,28 @@ async def execute_tool(
                 search_knowledge,
                 args.query,
                 user,
+                top_k=get_config().rag_top_k,
             )
 
-            accepted, rejected = inspect_documents(documents)
+            accepted, rejected = inspect_documents(
+                documents
+            )
 
-            return {
+            set_attributes({
+                "rag.retrieved_count": len(documents),
+                "rag.accepted_count": len(accepted),
+                "rag.rejected_count": len(rejected),
+            })
+
+            return success({
                 "documents": accepted,
                 "rejected_count": len(rejected),
-            }
+            })
 
         except Exception:
-            return {"error": "Knowledge search unavailable"}
+            return failure(
+                "Knowledge search unavailable"
+            )
 
     if name == "get_account":
         path = "/account"
@@ -76,7 +129,7 @@ async def execute_tool(
         path = f"/tickets/{args.ticket_id}"
 
     else:
-        return {"error": "Unknown tool"}
+        return failure("Unknown tool")
 
     try:
         async with httpx.AsyncClient(
@@ -88,13 +141,17 @@ async def execute_tool(
         ) as client:
             response = await client.get(path)
 
-        if response.status_code != 200:
-            return {
-                "error": "Service request failed",
-                "status_code": response.status_code,
-            }
+        set_attributes({
+            "tool.http_status": response.status_code,
+        })
 
-        return response.json()
+        if response.status_code != 200:
+            return failure(
+                "Service request failed",
+                response.status_code,
+            )
+
+        return success(response.json())
 
     except httpx.RequestError:
-        return {"error": "Service unavailable"}
+        return failure("Service unavailable")

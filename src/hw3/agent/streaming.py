@@ -1,3 +1,5 @@
+from hw3.telemetry import traced
+
 from contextlib import aclosing
 from time import perf_counter
 from types import SimpleNamespace
@@ -5,6 +7,7 @@ from types import SimpleNamespace
 from hw3.agent.llm import generate_stream
 
 
+@traced("llm.stream")
 async def collect_stream(messages, tools, emit):
     content = []
     tool_calls = {}

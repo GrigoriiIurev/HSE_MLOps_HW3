@@ -1,7 +1,7 @@
 [project]
 name = "hw3"
 version = "0.1.0"
-description = "Add your description here"
+description = "NimbusDesk LLM Support Agent"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -9,10 +9,17 @@ dependencies = [
     "fastapi>=0.165.2",
     "httpx>=0.29.0",
     "openai>=3.66.0",
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-instrumentation-fastapi>=0.67b1",
+    "opentelemetry-instrumentation-httpx>=0.67b1",
+    "opentelemetry-instrumentation-sqlalchemy>=0.67b1",
+    "opentelemetry-sdk>=1.46.1",
     "pydantic-settings>=2.16.4",
     "qdrant-client==1.13.3",
     "sentence-transformers>=6.3.0",
     "sqlalchemy[asyncio]>=2.1.10",
+    "torch",
     "uvicorn>=0.56.0",
 ]
 
@@ -30,7 +37,16 @@ dev = [
     "ruff>=0.17.6",
 ]
 
-
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
 asyncio_default_test_loop_scope = "function"
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

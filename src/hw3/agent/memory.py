@@ -1,3 +1,5 @@
+from hw3.telemetry import traced
+
 import asyncio
 from uuid import uuid4
 
@@ -57,6 +59,7 @@ def index_fact(fact):
     )
 
 
+@traced("memory.save")
 async def save_memory(user_id: str, content: str):
     content = validate_content(content)
 
@@ -95,6 +98,7 @@ async def get_memory(user_id: str, memory_id: str):
         return serialize_fact(fact)
 
 
+@traced("memory.update")
 async def update_memory(
     user_id: str,
     memory_id: str,
@@ -127,6 +131,7 @@ async def update_memory(
     return result
 
 
+@traced("memory.delete")
 async def delete_memory(user_id: str, memory_id: str):
     async with SessionLocal() as session:
         async with session.begin():
@@ -173,6 +178,7 @@ def find_candidates(user_id, query, top_k):
     ).points
 
 
+@traced("memory.search")
 async def search_memory(
     user_id: str,
     query: str,

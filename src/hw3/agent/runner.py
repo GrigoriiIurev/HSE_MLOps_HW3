@@ -1,4 +1,8 @@
+from hw3.telemetry import traced, set_attributes, get_trace_id
+
 import asyncio
+
+from hw3.agent.experiment import get_config
 from time import perf_counter
 
 from hw3.agent.agent import run_agent
@@ -24,6 +28,7 @@ request_semaphore = asyncio.Semaphore(
 )
 
 
+@traced("agent.request")
 async def run_request(
     query: str,
     user: Identity,
@@ -40,7 +45,7 @@ async def run_request(
     async def publish(event, data):
         nonlocal ttft
 
-        if event == "delta" and data.get("content"):
+        if event in {"delta", "message"} and data.get("content"):
             if ttft is None:
                 ttft = perf_counter() - started
 
@@ -52,7 +57,15 @@ async def run_request(
         user.user_id,
         idempotency_key,
         query,
+        config_version=get_config().name,
     )
+
+    set_attributes({
+        "request.id": request.request_id,
+        "conversation.id": conversation_id,
+        "request.cached": not created,
+        "request.config_version": request.config_version,
+    })
 
     if not created:
         return {
@@ -179,7 +192,22 @@ async def run_request(
         error=response.get("error"),
     )
 
+    set_attributes({
+        "request.status": status,
+        "request.ttft": ttft,
+        "request.latency": perf_counter() - started,
+        "llm.input_tokens": budget.input_tokens,
+        "llm.output_tokens": budget.output_tokens,
+        "llm.cache_hit_tokens": budget.cache_hit_tokens,
+        "llm.cache_miss_tokens": budget.cache_miss_tokens,
+        "llm.provider_attempts": budget.provider_attempts,
+        "llm.cost_usd": budget.cost_usd(),
+        "llm.calls": response.get("llm_calls"),
+        "tool.calls": response.get("tool_calls"),
+    })
+
     return {
+        "trace_id": get_trace_id(),
         **response,
         **budget.summary(),
         "status": status,
